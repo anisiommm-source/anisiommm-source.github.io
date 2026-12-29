@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Leis do concurso</title>
+<meta name="description" content="Questões das leis do edital SEEC-DF 2026, com o artigo e a explicação em cada resposta.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2142c7">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-180.png">
+<meta property="og:title" content="Leis do concurso">
+<meta property="og:description" content="Questões das leis do edital SEEC-DF 2026, com o artigo em cada resposta.">
+<meta property="og:image" content="https://anisiommm-source.github.io/leis-concurso-df/icon-512.png">
+<link rel="preload" href="fontes/besley-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Atkinson Next";font-weight:400;font-display:swap;src:url(fontes/atkinson-400.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Next";font-weight:500;font-display:swap;src:url(fontes/atkinson-500.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Next";font-weight:600;font-display:swap;src:url(fontes/atkinson-600.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Next";font-weight:700;font-display:swap;src:url(fontes/atkinson-700.woff2) format("woff2")}
+@font-face{font-family:"Besley";font-weight:700;font-display:swap;src:url(fontes/besley-700.woff2) format("woff2")}
+/* Ideia: um Vade Mecum com abas de índice. Cada lei tem uma cor de aba, que sai do livro conforme as respostas. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1326);--ink:light-dark(#0d1330,#eef1fc);--mut:light-dark(#535a75,#aab2d0);--lin:light-dark(#d6daea,#2f3657);--car:light-dark(#eff1f9,#1b2140);--capa:#2142c7;--tin:#0d1330;
+--ok:light-dark(#0a7440,#56d391);--okb:light-dark(#e2f4e9,#12301f);--no:light-dark(#c31c10,#ff8a7c);--nob:light-dark(#fde9e6,#3b1712);--tit:Besley,Rockwell,Georgia,serif;--lado:max(5vw,18px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}html{-webkit-text-size-adjust:100%;overscroll-behavior-y:contain}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Atkinson Next",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,dl,dd{margin:0}h2{font:700 24px/1.2 var(--tit);letter-spacing:-.01em}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:start;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.faixa{padding-inline:var(--lado)}.miolo{max-width:1040px;margin-inline:auto}
+.btn{display:flex;align-items:center;justify-content:center;min-height:54px;padding:10px 20px;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:600;font-size:18px;line-height:1.25;text-align:center;width:100%}
+.btn.vaz{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.btn:disabled{opacity:.35;cursor:default}
+.lodf{--c:#ffd233}.lc840{--c:#ff9d3b}.etica{--c:#ff7f6e}.mulher{--c:#ff9ccb}.penha{--c:#c3a2ff}.geo{--c:#5fd68a}.ret{--c:#4fd0d6}.amb{--c:#c0e04a}.nbr{--c:#c8cfdd}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div id="inicio">
+<style>
+#livro{position:relative;display:grid;grid-template-columns:minmax(0,58fr) minmax(0,42fr);margin-inline:calc(-1*var(--lado))}
+#capa{position:relative;z-index:2;background:var(--capa);color:#fff;border-radius:0 0 10px 0;padding:max(26px,env(safe-area-inset-top,0px)) 16px 20px var(--lado);display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+#capa::after{content:"";position:absolute;left:100%;top:0;bottom:7px;width:10px;background:repeating-linear-gradient(90deg,#fff 0 2px,#c3cadf 2px 3px);border-radius:0 0 3px 0}
+#capa h1{font:700 clamp(31px,9.3vw,40px)/1.04 var(--tit);letter-spacing:-.025em}
+#capa p{margin-top:10px;font-size:15px;line-height:1.35}
+#ficha{background:#fff;color:var(--tin);border-radius:3px;padding:3px 10px;font-size:15px;line-height:1.3}
+#ficha div{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid #b9c3ea}#ficha div:last-child{border:0}
+#ficha dd{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+#abas{display:grid;gap:4px;padding:16px 14px 20px 0;align-content:space-between;min-height:392px}
+.aba{height:38px;padding:0 8px 0 21px;width:calc(98px + (100% - 98px)*var(--p,0));background:var(--c);color:var(--tin);border-radius:0 7px 7px 0;font-weight:600;font-size:15px;white-space:nowrap;overflow:clip;transition:width .7s cubic-bezier(.3,.8,.3,1)}
+@media(hover:hover){.aba:hover{text-decoration:underline;text-underline-offset:3px}}
+#acao{display:grid;gap:10px;padding-top:22px}
+@media(min-width:860px){#topo .miolo{display:grid;grid-template-columns:430px minmax(0,1fr);gap:0 64px}#livro{margin:0;grid-row:1/3}#capa{padding-left:26px;border-radius:0 0 10px 10px}#acao{align-self:end;max-width:380px}#topo .sec{align-self:start}}
+</style>
+<header id="topo" class="faixa"><div class="miolo">
+  <div id="livro">
+    <div id="capa"><div><h1>Leis do concurso</h1><p>SEEC-DF, edital 1/2026</p></div>
+      <dl id="ficha"><div><dt>Respondidas</dt><dd id="n-resp">–</dd></div><div><dt>Acerto</dt><dd id="n-ace">–</dd></div><div><dt>Hoje</dt><dd id="n-hoje">–</dd></div></dl></div>
+    <div id="abas" role="group" aria-label="Abrir uma lei"></div>
+  </div>
+  <div id="acao"><button id="ir" class="btn" disabled>Carregando</button><button id="inst" class="btn vaz" hidden>Instalar no celular</button></div>
+  <section class="sec" aria-labelledby="t1"><h2 id="t1">Treinar</h2><div id="acoes"></div></section>
+</div></header>
+
+<style>
+.sec{padding-block:32px 4px}.sec h2+p{color:var(--mut);margin-top:4px;line-height:1.4}.sec h2{margin-bottom:0}.sec h2+div,.sec p+div{margin-top:6px}
+.dois{display:grid;gap:0 64px}@media(min-width:860px){.dois{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.lin{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:baseline;width:100%;min-height:60px;padding:12px 0;border-bottom:1px solid var(--lin)}
+.lin strong{font-weight:600;font-size:18px;line-height:1.25}.lin em{font-style:normal;color:var(--mut);font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}.lin small{grid-column:1/-1;font-size:15px;color:var(--mut);line-height:1.35}
+.lin:disabled{opacity:.45;cursor:default}
+.lei::before{content:"";position:absolute;left:calc(-1*var(--lado));top:12px;width:calc(var(--lado) - 8px);max-width:16px;height:30px;background:var(--c);border-radius:0 5px 5px 0}
+@media(min-width:860px){.lei::before{left:-24px;width:14px}}
+@media(hover:hover){.lin:not(:disabled):hover strong{text-decoration:underline;text-underline-offset:3px}}
+.bar{grid-column:1/-1;height:7px;border-radius:4px;background:var(--car);box-shadow:inset 0 0 0 1px var(--lin);display:flex;overflow:hidden;margin-top:5px}.bar i{display:block}.bar .c{background:var(--ok)}.bar .e{background:var(--no)}
+#pe{padding-block:32px 40px;color:var(--mut);font-size:15px;line-height:1.45}#pe p{max-width:62ch}#pe p+p{margin-top:8px}#pe button{color:var(--ink);text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center;margin-right:22px}
+</style>
+<main class="faixa"><div class="miolo">
+  <div class="dois">
+    <section class="sec" aria-labelledby="t2"><h2 id="t2">Caem nas duas provas</h2><p>Na parte geral: 6 questões de Legislação e 3 de Maria da Penha.</p><div id="gerais"></div></section>
+    <section class="sec" aria-labelledby="t3"><h2 id="t3">Só na prova de Engenheiro</h2><p>Na parte específica, junto com as outras matérias.</p><div id="especificas"></div></section>
+  </div>
+  <section class="sec" id="sims" aria-labelledby="t4" hidden><h2 id="t4">Últimos simulados</h2><div id="lsims"></div></section>
+  <footer id="pe"><p id="dica" hidden></p><p id="salvo">Progresso guardado neste aparelho.</p><p>Questões escritas a partir do texto oficial das leis, lido em 28 e 29 de dezembro de 2026. As que citam uma prova tratam do mesmo tema, com outras palavras. Material de estudo, sem vínculo com a banca nem com o GDF.</p><p><button id="copia">Salvar cópia do progresso</button><button id="volta">Restaurar cópia</button><button id="zera">Zerar progresso</button><input type="file" id="arq" accept=".txt,.json,text/plain,application/json" hidden></p></footer>
+</div></main>
+</div>
+
+<style>
+#quiz{min-height:100%;display:flex;flex-direction:column}
+.qtop{position:sticky;top:0;z-index:2;background:var(--c);color:var(--tin);transition:background-color .25s}
+.qtop .miolo{display:flex;align-items:center;gap:6px;max-width:720px;height:56px}
+.qtop :focus-visible{outline-color:var(--tin)}
+.ico{width:44px;height:44px;display:grid;place-items:center;flex:none;border-radius:8px}.ico svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#sai{margin-left:-10px}#marca{margin-right:-10px}#marca[aria-pressed=true] svg{fill:currentColor}
+#pos{flex:1;font-weight:700;font-size:19px;font-variant-numeric:tabular-nums}#rel{font-weight:600;font-size:18px;font-variant-numeric:tabular-nums}
+#trilho{display:flex;gap:2px;height:7px;background:var(--bg)}#trilho i{flex:1;background:var(--lin)}#trilho .f{background:var(--ink)}#trilho .c{background:var(--ok)}#trilho .e{background:var(--no)}#trilho .h{background:var(--mut)}
+#folha{flex:1;width:100%;max-width:720px;margin:0 auto;padding-block:20px 28px}
+.meta{color:var(--mut);font-size:15px;font-weight:500;line-height:1.4}
+#enun{font:500 20px/1.45 "Atkinson Next",system-ui,sans-serif;letter-spacing:0;margin:8px 0 20px;outline:0;white-space:pre-line}
+#ops{display:grid;gap:10px}#ops.ce{grid-template-columns:1fr 1fr}
+.op{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:center;min-height:56px;padding:10px 14px;border-radius:8px;box-shadow:inset 0 0 0 1.5px var(--lin);font-size:18px;line-height:1.35;width:100%}
+.op b{width:32px;height:32px;border-radius:5px;display:grid;place-items:center;background:var(--car);font-size:17px}
+.op small{grid-column:2;font-size:14px;font-weight:600;margin-top:-8px}
+.ce .op{grid-template-columns:1fr;justify-items:center;text-align:center;min-height:74px;font-weight:600;font-size:20px}.ce .op b{display:none}.ce .op small{grid-column:1}
+@media(hover:hover){.op:not([aria-disabled=true]):hover{box-shadow:inset 0 0 0 2px var(--ink)}}
+.op.s{box-shadow:inset 0 0 0 2.5px var(--ink)}.op.s b{background:var(--ink);color:var(--bg)}
+.op.certa{background:var(--okb);box-shadow:inset 0 0 0 2.5px var(--ok)}.op.certa b{background:var(--ok);color:var(--bg)}.op.certa small{color:var(--ok)}
+.op.errada{background:var(--nob);box-shadow:inset 0 0 0 2.5px var(--no)}.op.errada b{background:var(--no);color:var(--bg)}.op.errada small{color:var(--no)}
+.op[aria-disabled=true]{cursor:default}
+#resp{margin-top:22px}#resp h3{font:700 24px/1.2 var(--tit)}#resp .a{color:var(--ok)}#resp .x{color:var(--no)}
+#resp .art{display:inline-block;margin-top:12px;background:var(--c);color:var(--tin);font:700 16px/1.25 var(--tit);padding:6px 14px 7px var(--lado);margin-left:calc(-1*var(--lado));border-radius:0 7px 7px 0}
+#resp .e{margin-top:10px}#resp .meta{margin-top:10px}#resp a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:3px}
+@media(min-width:760px){#resp .art{margin-left:0;padding-left:14px;border-radius:7px}}
+.qpe{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--lin);padding-block:10px max(10px,env(safe-area-inset-bottom,0px))}.qpe .miolo{max-width:720px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px}.qpe .btn{width:auto}
+</style>
+<div id="quiz" hidden>
+  <div class="qtop"><div class="faixa"><div class="miolo">
+    <button class="ico" id="sai" aria-label="Voltar ao início"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <p id="pos"></p><p id="rel" hidden></p>
+    <button class="ico" id="marca" aria-pressed="false" aria-label="Marcar questão"><svg viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.6-6 4.6z"/></svg></button>
+  </div></div><div id="trilho" aria-hidden="true"></div></div>
+  <div class="faixa" style="flex:1"><article id="folha">
+    <p class="meta" id="meta"></p><h2 id="enun" tabindex="-1"></h2><div id="ops" role="group" aria-labelledby="enun"></div><div id="resp" aria-live="polite"></div>
+  </article></div>
+  <div class="qpe faixa"><div class="miolo"><button class="btn vaz" id="ant">Anterior</button><button class="btn" id="prox">Próxima</button></div></div>
+</div>
+
+<style>
+#fim .topo2{background:var(--capa);color:#fff;padding-block:36px 30px}#fim .miolo{max-width:720px}
+#nota{font:700 clamp(54px,16vw,92px)/.95 var(--tit);letter-spacing:-.03em}#fimt{font-size:18px;margin-top:10px}
+#fim .bts{display:grid;gap:10px;margin-top:22px}
+#fim details{border-bottom:1px solid var(--lin);padding:4px 0}#fim summary{cursor:pointer;padding:10px 0;min-height:48px;font-weight:500;line-height:1.4;white-space:pre-line}#fim details p{margin:0 0 10px}#fim .r1{color:var(--no)}#fim .r2{color:var(--ok);font-weight:600}
+</style>
+<div id="fim" hidden>
+  <div class="topo2 faixa"><div class="miolo"><h1 id="nota" tabindex="-1" style="outline:0"></h1><p id="fimt"></p></div></div>
+  <div class="faixa"><div class="miolo" style="padding-bottom:40px"><div class="bts" id="fbts"></div><section class="sec"><h2>Por lei</h2><div id="fass"></div></section><section class="sec" id="rever"><h2>Para rever</h2><div id="frev"></div></section></div></div>
+</div>
+
+<style>
+dialog{border:0;padding:0;width:min(460px,100%);max-width:100%;background:var(--bg);color:var(--ink);border-radius:14px;margin:auto}dialog::backdrop{background:#0d1330A6}
+@media(max-width:600px){dialog{margin:auto 0 0;width:100%;border-radius:16px 16px 0 0}}
+dialog form{padding:22px 20px max(20px,env(safe-area-inset-bottom,0px));display:grid;gap:12px}dialog p{color:var(--mut);line-height:1.4}
+dialog a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:3px;margin-right:20px}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:10px}
+.esc{position:relative;display:block;padding:12px 14px;border-radius:8px;box-shadow:inset 0 0 0 1.5px var(--lin);cursor:pointer;line-height:1.35}.esc b{display:block;font-weight:600;font-size:18px}.esc span{color:var(--mut);font-size:15px}.esc input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}.esc:has(:checked){background:var(--car);box-shadow:inset 0 0 0 2.5px var(--ink)}.esc:has(:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
+</style>
+<dialog id="dl" aria-labelledby="dlt"><form method="dialog"><h2 id="dlt"></h2><p id="dlp"></p><div id="dlc" style="display:grid;gap:10px"></div><button class="btn vaz" value="x">Fechar</button></form></dialog>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const SJ='https://www.sinj.df.gov.br/sinj/Norma/',PL='https://www.planalto.gov.br/ccivil_03/';
+/* g: cai na parte geral das duas provas. t: textos oficiais, com o começo da citação do artigo quando a lei tem mais de um */
+const LEI={
+lodf:{aba:'Orgânica',nome:'Lei Orgânica do DF',sub:'Fundamentos, organização e administração',g:1,t:[['','Lei Orgânica',SJ+'66634/Lei_Org_nica__08_06_1993.html']]},
+lc840:{aba:'840',nome:'Lei Complementar 840/2011',sub:'Deveres, punições e processo disciplinar',g:1,t:[['','LC 840/2011',SJ+'70196/Lei_Complementar_840_23_12_2011.html']]},
+etica:{aba:'Ética',nome:'Código de Ética',sub:'Decreto 37.297/2016',g:1,t:[['','Decreto 37.297/2016',SJ+'32f5ae1f6e4c4babbb90ede4587c8e79/Decreto_37297_29_04_2016.html',1]]},
+mulher:{aba:'Mulher',nome:'Políticas para as Mulheres',sub:'Decreto 42.590/2021 e o II Plano Distrital',g:1,t:[['','Decreto 42.590/2021',SJ+'85eba02ace75477997b3e4b91ee27d9d/Decreto_42590_07_10_2021.html']]},
+penha:{aba:'Penha',nome:'Lei Maria da Penha',sub:'Lei 11.340/2006, com as mudanças até 2026',g:1,t:[['','Lei 11.340/2006',PL+'_ato2004-2006/2006/lei/l11340.htm']]},
+geo:{aba:'10.267',nome:'Georreferenciamento de imóvel rural',sub:'Lei 10.267/2001 e Decreto 4.449/2002',t:[['Lei 10.267','Lei 10.267/2001',PL+'leis/leis_2001/l10267.htm'],['Decreto 4.449','Decreto 4.449/2002',PL+'decreto/2002/d4449.htm']]},
+ret:{aba:'Registro',nome:'Retificação de registro',sub:'Lei 10.931/2004, art. 59',t:[['','Lei 10.931/2004',PL+'_ato2004-2006/2004/lei/l10.931.htm']]},
+amb:{aba:'Ambiental',nome:'Política Ambiental do DF',sub:'Lei 41/1989 e Decreto 12.960/1990',obs:'O edital cita o Decreto 12.950, mas o regulamento da Lei 41 é o 12.960.',t:[['Lei 41','Lei 41/1989',SJ+'17899/Lei_41_13_09_1989.html'],['Decreto 12.960','Decreto 12.960/1990',SJ+'19880/Decreto_12960_28_12_1990.html',1]]},
+nbr:{aba:'NBR',nome:'Normas NBR',sub:'13133 e 14166, citadas no edital',obs:'As normas da ABNT são pagas. Estas questões ficam nos conceitos gerais.',t:[]}};
+const KS=Object.keys(LEI),GER=KS.filter(k=>LEI[k].g);
+const LET='abcd',SIM={g:'Parte geral, como na prova',t:'Todas as leis',b:'Só a parte geral'};
+const ROT={novas:'questões novas',erradas:'questões que você tinha errado','erradas da rodada':'questões refeitas',marcadas:'questões marcadas',sorteadas:'questões sorteadas'};
+let Q=[],BY={},view='inicio',sess=null,ult=null;
+let S={v:1,q:{},m:{},d:{},s:{}};
+
+/* ---------- guardar no aparelho ---------- */
+const le=(k,p)=>{try{return JSON.parse(localStorage.getItem(k))??p}catch{return p}};
+const gr=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
+const obj=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{};
+const num=x=>Number.isFinite(+x)?+x:0;
+/* junta R (o que estava salvo ou uma cópia) ao estado atual; em cada questão vale a resposta mais recente */
+function mescla(R){R=obj(R);
+  const une=(k,i,tam)=>{const r=obj(R[k]);for(const n in r){const v=Array.isArray(r[n])?r[n].slice(0,tam).map(num):null;if(!/^\d+$/.test(n)||!v||v.length<tam)continue;if(!S[k][n]||v[i]>S[k][n][i])S[k][n]=v}};
+  une('q',3,4);une('m',1,2);
+  const rd=obj(R.d);for(const d in rd)if(/^\d{4}-\d\d-\d\d$/.test(d)&&num(rd[d])>num(S.d[d]))S.d[d]=num(rd[d]);
+  const rs=obj(R.s);for(const t in rs)if(/^\d+$/.test(t)&&!S.s[t]){const o=obj(rs[t]);S.s[t]={n:num(o.n),a:num(o.a),g:num(o.g),c:SIM[o.c]?o.c:'t'}}}
+let pediu=false;
+function guarda(){const ok=gr('leis:estado',S);$('#salvo').textContent=ok?'Progresso guardado neste aparelho.':'O aparelho não deixou guardar o progresso. Libere espaço ou saia do modo anônimo.';if(!pediu){pediu=true;navigator.storage?.persist?.().catch(()=>{})}}
+
+/* ---------- contas ---------- */
+const hojeK=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const feita=q=>S.q[q.n],erro=q=>S.q[q.n]&&!S.q[q.n][0],nova=q=>!S.q[q.n],marc=q=>S.m[q.n]&&S.m[q.n][0];
+const mist=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pct=(a,b)=>b?Math.round(100*a/b):0,pl=(n,s,p)=>n+' '+(n===1?s:p);
+const hms=s=>{s=Math.max(0,Math.round(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=String(s%60).padStart(2,'0');return h?h+':'+String(m).padStart(2,'0')+':'+x:m+':'+x};
+function registra(n,ok){const a=S.q[n]||[0,0,0,0],t=Date.now();S.q[n]=[ok?1:0,a[1]+1,a[2]+(ok?1:0),t];const h=hojeK();S.d[h]=num(S.d[h])+1}
+const da=k=>Q.filter(q=>q.a===k);
+
+/* ---------- texto oficial ---------- */
+function oficial(q){const t=LEI[q.a].t.find(x=>q.t.startsWith(x[0]));if(!t)return'';
+  const a=t[3]?null:/[Aa]rts?\. (\d+)(º?)(-[A-Z])?/.exec(q.t),alvo=a?`#:~:text=${encodeURIComponent(`Art. ${a[1]}${a[3]||''}${+a[1]<10?'º':'.'}`)}`:'';
+  return`<a href="${t[2]}${alvo}" target="_blank" rel="noopener">Ler na lei</a>`}
+
+/* ---------- início ---------- */
+const barra=l=>{const f=l.filter(feita).length,e=l.filter(erro).length,t=l.length||1;return`<span class="bar"><i class="c" style="width:${100*(f-e)/t}%"></i><i class="e" style="width:${100*e/t}%"></i></span>`};
+$('#abas').innerHTML=KS.map(k=>`<button class="aba ${k}" data-a="${k}">${LEI[k].aba}</button>`).join('');
+function casa(){const f=Q.filter(feita).length,e=Q.filter(erro).length;let tt=0,th=0;for(const n in S.q)if(BY[n]){tt+=S.q[n][1];th+=S.q[n][2]}
+  if(!Q.length)return;
+  $('#n-resp').textContent=f+'/'+Q.length;$('#n-ace').textContent=tt?pct(th,tt)+'%':'–';$('#n-hoje').textContent=num(S.d[hojeK()]);
+  for(const b of $('#abas').children){const l=da(b.dataset.a),x=l.filter(feita).length;b.style.setProperty('--p',l.length?x/l.length:0);b.setAttribute('aria-label',`${LEI[b.dataset.a].nome}, ${x} de ${l.length} respondidas`)}
+  const novas=Q.filter(nova).length,ma=Q.filter(marc).length,b=$('#ir');b.disabled=false;
+  b.textContent=sess?`Continuar ${sess.m==='sim'?'o simulado':'a rodada'}, ${sess.i+1} de ${sess.ids.length}`:novas?(f?`Responder ${Math.min(10,novas)} novas`:'Começar com 10 questões'):e?'Revisar as erradas':'Refazer 10 sorteadas';
+  const A=(id,t,s,q,des)=>`<button class="lin" id="${id}" ${des?'disabled':''}><strong>${t}</strong><em>${q}</em><small>${s}</small></button>`;
+  $('#acoes').innerHTML=A('a-nov','10 novas','Entre as que você ainda não respondeu',pl(novas,'nova','novas'),!novas)+A('a-err','Revisar erradas','A questão sai daqui quando você acertar',pl(e,'errada','erradas'),!e)+A('a-mar','Marcadas','As que você guardou com o marcador',pl(ma,'marcada','marcadas'),!ma)+A('a-sim','Simulado','Quatro alternativas, relógio e nota no fim','9 ou 30');
+  const L=k=>{const l=da(k);return`<button class="lin lei ${k}" data-a="${k}"><strong>${esc(LEI[k].nome)}</strong><em>${l.filter(feita).length} de ${l.length}</em><small>${esc(LEI[k].sub)}</small>${barra(l)}</button>`};
+  $('#gerais').innerHTML=GER.map(L).join('');$('#especificas').innerHTML=KS.filter(k=>!LEI[k].g).map(L).join('');
+  const ss=Object.keys(S.s).map(Number).sort((a,b)=>b-a).slice(0,5);$('#sims').hidden=!ss.length;
+  $('#lsims').innerHTML=ss.map(t=>{const s=S.s[t];return`<div class="lin" style="min-height:0"><strong>${s.a} de ${s.n} (${pct(s.a,s.n)}%)</strong><em>${new Date(t).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}, ${hms(s.g)}</em><small>${SIM[s.c]}</small></div>`}).join('')}
+
+/* ---------- janela de escolha ---------- */
+const dl=$('#dl');
+function janela(t,p,h){$('#dlt').textContent=t;$('#dlp').textContent=p;$('#dlp').hidden=!p;$('#dlc').innerHTML=h;$('#dlc').onclick=null;dl.showModal()}
+function escolhe(k){const l=da(k),n=l.filter(nova),e=l.filter(erro),x=LEI[k],t=x.nome;
+  janela(t,`${pl(l.length,'questão','questões')}, em ordem sorteada.${x.obs?' '+x.obs:''}`,`<button type="button" class="btn" data-f="n" ${n.length?'':'disabled'}>Só as novas (${n.length})</button><button type="button" class="btn vaz" data-f="e" ${e.length?'':'disabled'}>Só as erradas (${e.length})</button><button type="button" class="btn vaz" data-f="t">Todas (${l.length})</button>${x.t.length?`<div>${x.t.map(y=>`<a href="${y[2]}" target="_blank" rel="noopener">Abrir ${esc(y[1])}</a>`).join('')}</div>`:''}`);
+  $('#dlc').onclick=v=>{const f=v.target.closest('[data-f]')?.dataset.f;if(!f)return;dl.close();comeca(mist(f==='n'?n:f==='e'?e:l),t)}}
+/* parte geral, como no edital: 6 de Legislação (ao menos uma de cada lei) e 3 de Maria da Penha */
+function sorteia(c){const M=Q.filter(q=>q.o),de=k=>mist(M.filter(q=>q.a===k));
+  if(c==='g'){const g=GER.filter(k=>k!=='penha').map(de);return[...mist([...g.map(x=>x.shift()),...mist(g.flat()).slice(0,2)]),...de('penha').slice(0,3)]}
+  return mist(M.filter(q=>c==='t'||LEI[q.a].g)).slice(0,30)}
+function simulado(){const R=(v,b,s,k)=>`<label class="esc"><input type="radio" name="sm" value="${v}" ${k?'checked':''}><b>${b}</b><span>${s}</span></label>`;
+  janela('Simulado','A resposta aparece só no fim.',`<fieldset aria-label="Tipo de simulado">${R('g','9 questões','Como na parte geral: 6 de Legislação e 3 de Maria da Penha',1)}${R('t','30 questões, todas as leis','Para a prova de Engenheiro')}${R('b','30 questões, só a parte geral','Para a prova de Técnico')}</fieldset><button type="button" class="btn" id="sim-ir">Começar simulado</button>`);
+  $('#dlc').onclick=v=>{if(v.target.id!=='sim-ir')return;const c=$('input[name=sm]:checked').value;dl.close();comeca(sorteia(c),'Simulado','sim',c)}}
+
+/* ---------- questão ---------- */
+let rt=0;
+function mostra(v,h=true){view=v;for(const k of ['inicio','quiz','fim'])$('#'+k).hidden=k!==v;scrollTo(0,0);
+  if(h){const dentro=['quiz','fim'].includes(history.state?.v),u={quiz:'#questao',fim:'#resultado'}[v];if(v==='inicio'){if(dentro)history.back()}else history[dentro?'replaceState':'pushState']({v},'',u)}
+  clearInterval(rt);if(v==='quiz'&&sess?.m==='sim')rt=setInterval(()=>{if(document.hidden)return;sess.g++;$('#rel').textContent=hms(sess.g);if(sess.g%10===0)gr('leis:rodada',sess)},1000);if(v==='inicio')casa()}
+function comeca(l,t,m='treino',c='t',ok=false){if(!l.length)return;
+  if(!ok&&sess?.m==='sim'&&Object.keys(sess.r).length){janela('Descartar o simulado aberto?',`Você respondeu ${Object.keys(sess.r).length} de ${sess.ids.length}. Começar outra rodada apaga essas respostas.`,'<button type="button" class="btn" id="ds">Descartar e começar</button><button type="button" class="btn vaz" id="vs">Voltar ao simulado</button>');$('#dlc').onclick=v=>{const i=v.target.id;if(i!=='ds'&&i!=='vs')return;dl.close();if(i==='ds')comeca(l,t,m,c,true);else{mostra('quiz');desenha()}};return}
+  sess={ids:l.map(q=>q.n),i:0,r:{},t,m,c,g:0};gr('leis:rodada',sess);mostra('quiz');desenha()}
+function desenha(foco=true){const n=sess.ids[sess.i],q=BY[n],r=sess.r[n],feito=r!=null,ver=feito&&sess.m!=='sim';
+  $('#quiz').className=q.a;$('#pos').textContent=`${sess.i+1} de ${sess.ids.length}`;$('#rel').hidden=sess.m!=='sim';$('#rel').textContent=hms(sess.g);
+  $('#marca').setAttribute('aria-pressed',!!marc(q));
+  $('#trilho').innerHTML=sess.ids.length>60?`<i class="f" style="flex:${sess.i+1}"></i><i style="flex:${sess.ids.length-sess.i-1}"></i>`:sess.ids.map((k,j)=>`<i class="${sess.r[k]==null?(j===sess.i?'h':''):sess.m==='sim'?'f':sess.r[k]===BY[k].r?'c':'e'}"></i>`).join('');
+  $('#meta').textContent=LEI[q.a].nome;$('#enun').textContent=q.q;
+  const o=q.o||['Certo','Errado'];$('#ops').className=q.o?'':'ce';
+  $('#ops').innerHTML=o.map((x,j)=>{let k='',s='';if(ver){if(j===q.r){k='certa';s=j===r?'Sua resposta, certa':'Resposta certa'}else if(j===r){k='errada';s='Sua resposta'}}else if(j===r)k='s';return`<button class="op ${k}" data-j="${j}" ${ver?'aria-disabled="true"':''} ${sess.m==='sim'?`aria-pressed="${j===r}"`:''}><b>${LET[j]}</b><span>${esc(x)}</span>${s?`<small>${s}</small>`:''}</button>`}).join('');
+  $('#resp').innerHTML=ver?`<h3 class="${r===q.r?'a':'x'}">${r===q.r?'Acertou':'Errou'}</h3><p class="art">${esc(q.t)}</p><p class="e">${esc(q.e)}</p>${q.f?`<p class="meta">${esc(q.f)}</p>`:''}${oficial(q)}`:'';
+  const fim=sess.i===sess.ids.length-1;$('#ant').disabled=!sess.i;$('#prox').textContent=fim?(sess.m==='sim'?'Terminar':'Ver resultado'):feito||sess.m==='sim'?'Próxima':'Pular';
+  if(foco){scrollTo(0,0);$('#enun').focus({preventScroll:true})}}
+function responde(j){const n=sess.ids[sess.i],q=BY[n];if(sess.m==='sim'){sess.r[n]=sess.r[n]===j?undefined:j;if(sess.r[n]==null)delete sess.r[n];gr('leis:rodada',sess);desenha(false);return}
+  if(sess.r[n]!=null)return;sess.r[n]=j;gr('leis:rodada',sess);registra(n,j===q.r);guarda();desenha(false);requestAnimationFrame(()=>{const b=$('#resp').getBoundingClientRect(),h=innerHeight-90;if(b.bottom>h)scrollBy({top:Math.min(b.bottom-h+12,b.top-90),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})})}
+function avanca(){if(sess.i<sess.ids.length-1){sess.i++;gr('leis:rodada',sess);desenha();return}
+  if(sess.m==='sim'){const fal=sess.ids.filter(n=>sess.r[n]==null).length;if(fal){janela('Terminar o simulado?',`${pl(fal,'questão ficou','questões ficaram')} sem resposta e ${fal===1?'conta':'contam'} como erro.`,'<button type="button" class="btn" id="tm">Terminar agora</button>');$('#dlc').onclick=v=>{if(v.target.id==='tm'){dl.close();termina()}};return}}
+  termina()}
+function termina(){const s=sess;if(s.m==='sim'){for(const n of s.ids)if(s.r[n]!=null)registra(n,s.r[n]===BY[n].r);const a=s.ids.filter(n=>s.r[n]===BY[n].r).length,t=Date.now();S.s[t]={n:s.ids.length,a,g:s.g,c:s.c};guarda()}
+  ult=s;sess=null;gr('leis:rodada',null);resultado();mostra('fim');$('#nota').focus({preventScroll:true})}
+
+/* ---------- resultado ---------- */
+function resultado(){const s=ult,sim=s.m==='sim',l=(sim?s.ids:s.ids.filter(n=>s.r[n]!=null)).map(n=>BY[n]),ac=l.filter(q=>s.r[q.n]===q.r),er=l.filter(q=>s.r[q.n]!==q.r),pu=s.ids.length-l.length;
+  $('#nota').textContent=`${ac.length} de ${l.length}`;
+  $('#fimt').textContent=!l.length?'Nenhuma questão respondida nesta rodada.':`${pct(ac.length,l.length)}% de acerto ${sim?`no simulado, em ${hms(s.g)}`:`em ${ROT[s.t]||s.t}`}${pu?`. ${pl(pu,'pulada','puladas')}`:''}.`;
+  $('#fbts').innerHTML=(er.length?`<button class="btn" id="r-err">Refazer as erradas (${er.length})</button>`:'')+`<button class="btn ${er.length?'vaz':''}" id="r-nov">Mais 10 novas</button><button class="btn vaz" id="r-ini">Início</button>`;
+  $('#r-nov').disabled=!Q.some(nova);$('#r-ini').onclick=()=>mostra('inicio');$('#r-nov').onclick=novas;if(er.length)$('#r-err').onclick=()=>comeca(mist(er),'erradas da rodada');
+  $('#fass').innerHTML=KS.map(a=>{const x=l.filter(q=>q.a===a);if(!x.length)return'';const c=x.filter(q=>s.r[q.n]===q.r).length;return`<div class="lin lei ${a}" style="min-height:0"><strong>${LEI[a].nome}</strong><em>${c} de ${x.length}</em><span class="bar"><i class="c" style="width:${100*c/x.length}%"></i><i class="e" style="width:${100-100*c/x.length}%"></i></span></div>`}).join('');
+  $('#rever').hidden=!er.length;$('#frev').innerHTML=er.map(q=>{const o=q.o||['Certo','Errado'],r=s.r[q.n];return`<details><summary>${esc(q.q)}</summary><p class="r1">Sua resposta: ${r==null?'em branco':esc(o[r])}</p><p class="r2">Resposta certa: ${esc(o[q.r])}</p><p><b>${esc(q.t)}.</b> ${esc(q.e)}</p></details>`}).join('')}
+
+/* ---------- toques ---------- */
+const novas=()=>comeca(mist(Q.filter(nova)).slice(0,10),'novas'),errs=()=>comeca(mist(Q.filter(erro)),'erradas');
+$('#ir').onclick=()=>{if(sess){mostra('quiz');desenha()}else if(Q.some(nova))novas();else if(Q.some(erro))errs();else comeca(mist(Q).slice(0,10),'sorteadas')};
+$('#inicio').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled||!Q.length)return;if(b.dataset.a)escolhe(b.dataset.a);else if(b.id==='a-nov')novas();else if(b.id==='a-err')errs();else if(b.id==='a-mar')comeca(mist(Q.filter(marc)),'marcadas');else if(b.id==='a-sim')simulado()});
+$('#zera').onclick=()=>{janela('Zerar o progresso?','Apaga as respostas, as marcadas e os simulados deste aparelho. Não dá para desfazer.','<button type="button" class="btn" id="zs">Zerar tudo</button>');$('#dlc').onclick=v=>{if(v.target.id!=='zs')return;dl.close();S={v:1,q:{},m:{},d:{},s:{}};sess=null;gr('leis:rodada',null);guarda();casa()}};
+$('#ops').addEventListener('click',e=>{const b=e.target.closest('.op');if(b&&b.getAttribute('aria-disabled')!=='true')responde(+b.dataset.j)});
+$('#prox').onclick=avanca;$('#ant').onclick=()=>{if(sess.i){sess.i--;gr('leis:rodada',sess);desenha()}};$('#sai').onclick=()=>mostra('inicio');
+$('#marca').onclick=()=>{const n=sess.ids[sess.i],v=marc(BY[n])?0:1;S.m[n]=[v,Date.now()];guarda();$('#marca').setAttribute('aria-pressed',!!v)};
+addEventListener('keydown',e=>{if(view!=='quiz'||dl.open||e.ctrlKey||e.metaKey||e.altKey||e.target.closest?.('a'))return;const q=BY[sess.ids[sess.i]],k=e.key.toLowerCase();let j=q.o?LET.indexOf(k):{c:0,e:1}[k];if(j==null||j<0)j=/^[1-4]$/.test(k)?+k-1:-1;const n=(q.o||[1,1]).length;if(j>=0&&j<n){e.preventDefault();responde(j)}else if(k==='arrowright'||(k==='enter'&&!e.target.closest('button'))){e.preventDefault();avanca()}else if(k==='arrowleft'){e.preventDefault();$('#ant').click()}});
+addEventListener('popstate',()=>{const h=history.state?.v,v=h==='quiz'&&sess?'quiz':h==='fim'&&ult?'fim':'inicio';if(dl.open)dl.close();if(v===view)return;mostra(v,false);if(v==='quiz')desenha()});
+addEventListener('visibilitychange',()=>{if(document.hidden&&sess)gr('leis:rodada',sess)});
+
+/* ---------- cópia do progresso ---------- */
+$('#copia').onclick=async()=>{const n=Object.keys(S.q).length,f=new File([JSON.stringify({app:'leis-concurso-df',...S})],`progresso-leis-${hojeK()}.txt`,{type:'text/plain'});
+  if(!n){janela('Nada para copiar ainda','Responda algumas questões primeiro.','');return}
+  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f],title:'Progresso das leis'});return}catch(e){if(e.name==='AbortError')return}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)};
+$('#volta').onclick=()=>$('#arq').click();
+$('#arq').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let o=null;try{o=JSON.parse(await f.text())}catch{}
+  if(obj(o).app!=='leis-concurso-df'){janela('Arquivo não reconhecido','Escolha o arquivo progresso-leis que o app salvou.','');return}
+  mescla(o);guarda();casa();janela('Cópia restaurada',`${pl(Q.filter(feita).length,'questão respondida','questões respondidas')} neste aparelho.`,'')};
+
+/* ---------- instalar ---------- */
+let inst=null;const toque=matchMedia('(pointer:coarse)').matches;
+$('#inst').textContent=toque?'Instalar no celular':'Instalar no computador';
+$('#dica').textContent=/iPhone|iPad/.test(navigator.userAgent)?'Para instalar: abra no Safari, toque em Compartilhar e em Adicionar à Tela de Início.':'Para instalar: abra no Chrome, toque em ⋮ e em Adicionar à tela inicial.';
+$('#dica').hidden=!toque||navigator.standalone||matchMedia('(display-mode:standalone)').matches;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst=e;$('#inst').hidden=false;$('#dica').hidden=true});
+addEventListener('appinstalled',()=>{inst=null;$('#inst').hidden=true;$('#dica').hidden=true});
+$('#inst').onclick=async()=>{if(!inst)return;const i=inst;inst=null;$('#inst').hidden=true;await i.prompt()};
+if('serviceWorker' in navigator){const tinha=!!navigator.serviceWorker.controller;let ult=Date.now();
+  navigator.serviceWorker.register('sw.js').then(r=>addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-ult>36e5){ult=Date.now();r.update().catch(()=>{})}})).catch(()=>{});
+  /* versão nova pronta: recarrega só se a pessoa estiver no início */
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(tinha&&view==='inicio'&&!dl.open)location.reload()})}
+
+/* ---------- partida ---------- */
+async function carrega(){try{const r=await fetch('questoes.json');if(!r.ok)throw 0;Q=await r.json();BY=Object.fromEntries(Q.map(q=>[q.n,q]))}catch{const b=$('#ir');b.disabled=false;b.textContent='Não carregou. Tentar de novo';const o=b.onclick;b.onclick=()=>{b.onclick=o;b.textContent='Carregando';b.disabled=true;carrega()};return}
+  if(sess&&!(Array.isArray(sess.ids)&&sess.ids.length&&sess.ids.every(n=>BY[n])&&sess.i<sess.ids.length))sess=null;
+  if(sess&&history.state?.v==='quiz'){mostra('quiz',false);desenha(false)}else{history.replaceState({v:'inicio'},'',location.pathname);casa()}}
+mescla(le('leis:estado',null));sess=le('leis:rodada',null);carrega();
+}
+</script>
+</body>
+</html>
