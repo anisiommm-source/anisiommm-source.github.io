@@ -85,7 +85,7 @@ a{color:inherit}
     <section class="sec" aria-labelledby="t3"><h2 id="t3">Só na prova de Engenheiro</h2><p>Na parte específica, junto com as outras matérias.</p><div id="especificas"></div></section>
   </div>
   <section class="sec" id="sims" aria-labelledby="t4" hidden><h2 id="t4">Últimos simulados</h2><div id="lsims"></div></section>
-  <footer id="pe"><p id="dica" hidden></p><p id="salvo">Progresso guardado neste aparelho.</p><p>Questões escritas a partir do texto oficial das leis, lido em 28 e 29 de dezembro de 2026. As que citam uma prova tratam do mesmo tema, com outras palavras. Material de estudo, sem vínculo com a banca nem com o GDF.</p><p><button id="copia">Salvar cópia do progresso</button><button id="volta">Restaurar cópia</button><button id="zera">Zerar progresso</button><input type="file" id="arq" accept=".txt,.json,text/plain,application/json" hidden></p></footer>
+  <footer id="pe"><p id="salvo">Progresso guardado neste aparelho.</p><p>Questões escritas a partir do texto oficial das leis, lido em 28 e 29 de dezembro de 2026. As que citam uma prova tratam do mesmo tema, com outras palavras. Material de estudo, sem vínculo com a banca nem com o GDF.</p><p><button id="copia">Salvar cópia do progresso</button><button id="volta">Restaurar cópia</button><button id="zera">Zerar progresso</button><input type="file" id="arq" accept=".txt,.json,text/plain,application/json" hidden></p></footer>
 </div></main>
 </div>
 
@@ -144,6 +144,8 @@ a{color:inherit}
 dialog{border:0;padding:0;width:min(460px,100%);max-width:100%;background:var(--bg);color:var(--ink);border-radius:14px;margin:auto}dialog::backdrop{background:#0d1330A6}
 @media(max-width:600px){dialog{margin:auto 0 0;width:100%;border-radius:16px 16px 0 0}}
 dialog form{padding:22px 20px max(20px,env(safe-area-inset-bottom,0px));display:grid;gap:12px}dialog p{color:var(--mut);line-height:1.4}
+#passos{margin:0;padding-left:26px;display:grid;gap:10px;font-size:18px;line-height:1.4}#passos li::marker{font-weight:700}
+#seta{position:fixed;top:10px;right:14px;display:flex;align-items:center;gap:6px;background:#ffd233;color:var(--tin);font-weight:700;font-size:16px;padding:6px 10px;border-radius:7px;animation:sobe .7s ease-in-out 6 alternate}#seta svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}@keyframes sobe{to{transform:translate(5px,-5px)}}
 dialog a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:3px;margin-right:20px}
 fieldset{border:0;padding:0;margin:0;display:grid;gap:10px}
 .esc{position:relative;display:block;padding:12px 14px;border-radius:8px;box-shadow:inset 0 0 0 1.5px var(--lin);cursor:pointer;line-height:1.35}.esc b{display:block;font-weight:600;font-size:18px}.esc span{color:var(--mut);font-size:15px}.esc input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}.esc:has(:checked){background:var(--car);box-shadow:inset 0 0 0 2.5px var(--ink)}.esc:has(:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
@@ -218,7 +220,7 @@ function casa(){const f=Q.filter(feita).length,e=Q.filter(erro).length;let tt=0,
 
 /* ---------- janela de escolha ---------- */
 const dl=$('#dl');
-function janela(t,p,h){$('#dlt').textContent=t;$('#dlp').textContent=p;$('#dlp').hidden=!p;$('#dlc').innerHTML=h;$('#dlc').onclick=null;dl.showModal()}
+function janela(t,p,h){$('#dlt').textContent=t;$('#dlp').textContent=p;$('#dlp').hidden=!p;$('#dlc').innerHTML=h;$('#dlc').onclick=null;if(!dl.open)dl.showModal()}
 function escolhe(k){const l=da(k),n=l.filter(nova),e=l.filter(erro),x=LEI[k],t=x.nome;
   janela(t,`${pl(l.length,'questão','questões')}, em ordem sorteada.${x.obs?' '+x.obs:''}`,`<button type="button" class="btn" data-f="n" ${n.length?'':'disabled'}>Só as novas (${n.length})</button><button type="button" class="btn vaz" data-f="e" ${e.length?'':'disabled'}>Só as erradas (${e.length})</button><button type="button" class="btn vaz" data-f="t">Todas (${l.length})</button>${x.t.length?`<div>${x.t.map(y=>`<a href="${y[2]}" target="_blank" rel="noopener">Abrir ${esc(y[1])}</a>`).join('')}</div>`:''}`);
   $('#dlc').onclick=v=>{const f=v.target.closest('[data-f]')?.dataset.f;if(!f)return;dl.close();comeca(mist(f==='n'?n:f==='e'?e:l),t)}}
@@ -288,13 +290,20 @@ $('#arq').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)r
   mescla(o);guarda();casa();janela('Cópia restaurada',`${pl(Q.filter(feita).length,'questão respondida','questões respondidas')} neste aparelho.`,'')};
 
 /* ---------- instalar ---------- */
-let inst=null;const toque=matchMedia('(pointer:coarse)').matches;
-$('#inst').textContent=toque?'Instalar no celular':'Instalar no computador';
-$('#dica').textContent=/iPhone|iPad/.test(navigator.userAgent)?'Para instalar: abra no Safari, toque em Compartilhar e em Adicionar à Tela de Início.':'Para instalar: abra no Chrome, toque em ⋮ e em Adicionar à tela inicial.';
-$('#dica').hidden=!toque||navigator.standalone||matchMedia('(display-mode:standalone)').matches;
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst=e;$('#inst').hidden=false;$('#dica').hidden=true});
-addEventListener('appinstalled',()=>{inst=null;$('#inst').hidden=true;$('#dica').hidden=true});
-$('#inst').onclick=async()=>{if(!inst)return;const i=inst;inst=null;$('#inst').hidden=true;await i.prompt()};
+/* O Chrome só libera a instalação direta depois de um toque e de uns 30 segundos na página.
+   Por isso o botão aparece sempre no celular e, antes disso, mostra o caminho pelo menu. */
+let inst=null;const UA=navigator.userAgent,toque=matchMedia('(pointer:coarse)').matches,ehApp=navigator.standalone||matchMedia('(display-mode:standalone)').matches;
+const caminho=()=>/iPhone|iPad/.test(UA)?['Abra esta página no Safari.','Toque em Compartilhar.','Toque em <b>Adicionar à Tela de Início</b>.']
+  :/SamsungBrowser/.test(UA)?['Toque em <b>≡</b>, embaixo, à direita.','Toque em <b>Adicionar página a</b>.','Toque em <b>Tela inicial</b> e confirme.']
+  :['Toque em <b>⋮</b>, no alto da tela, à direita.','Se aparecer <b>Abrir no navegador Chrome</b>, toque aí e recomece.','Toque em <b>Adicionar à tela inicial</b> e em <b>Instalar</b>.'];
+async function instala(){const i=inst;inst=null;if(dl.open)dl.close();await i.prompt()}
+function comoInstalar(){const c=caminho(),seta=/^Toque em <b>⋮/.test(c[0]);
+  janela('Instalar no celular','Leva uns 10 segundos.',`<ol id="passos">${c.map(x=>`<li>${x}</li>`).join('')}</ol>${seta?'<p id="seta" aria-hidden="true">⋮ fica aqui<svg viewBox="0 0 24 24"><path d="M5 19L19 5M8 5h11v11"/></svg></p>':''}`)}
+$('#inst').textContent=toque?'Instalar no celular':'Instalar no computador';$('#inst').hidden=ehApp||!toque;
+$('#inst').onclick=()=>inst?instala():comoInstalar();
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst=e;$('#inst').hidden=false;
+  if(dl.open&&$('#passos')){janela('Pronto para instalar','','<button type="button" class="btn" id="ja">Instalar agora</button>');$('#ja').onclick=instala}});
+addEventListener('appinstalled',()=>{inst=null;$('#inst').hidden=true});
 if('serviceWorker' in navigator){const tinha=!!navigator.serviceWorker.controller;let ult=Date.now();
   navigator.serviceWorker.register('sw.js').then(r=>addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-ult>36e5){ult=Date.now();r.update().catch(()=>{})}})).catch(()=>{});
   /* versão nova pronta: recarrega só se a pessoa estiver no início */

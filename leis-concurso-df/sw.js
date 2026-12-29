@@ -1,5 +1,5 @@
 // Guarda o app no aparelho para abrir sem internet. A cada mudança nos arquivos, aumente a VERSAO.
-const VERSAO = 'leis-v1';
+const VERSAO = 'leis-v2';
 const ARQUIVOS = ['./', 'questoes.json', 'manifest.json', 'icon-192.png', 'icon-512.png', 'icon-mask-192.png', 'icon-mask-512.png', 'apple-180.png',
   'fontes/atkinson-400.woff2', 'fontes/atkinson-500.woff2', 'fontes/atkinson-600.woff2', 'fontes/atkinson-700.woff2', 'fontes/besley-700.woff2'];
 const novo = f => new Request(f, { cache: 'reload' });
