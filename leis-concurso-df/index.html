@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Leis do concurso</title>
-<meta name="description" content="Questões das leis do edital SEEC-DF 2026, com o artigo e a explicação em cada resposta.">
+<meta name="description" content="Questões das leis do edital SEEC-DF 2026: as que já caíram em prova, com banca e ano, e as de treino. Cada resposta traz o artigo.">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#2142c7">
@@ -11,7 +11,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-180.png">
 <meta property="og:title" content="Leis do concurso">
-<meta property="og:description" content="Questões das leis do edital SEEC-DF 2026, com o artigo em cada resposta.">
+<meta property="og:description" content="Questões que já caíram em prova, com banca e ano, e treino das leis do edital SEEC-DF 2026.">
 <meta property="og:image" content="https://anisiommm-source.github.io/leis-concurso-df/icon-512.png">
 <link rel="preload" href="fontes/besley-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fontes/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -80,12 +80,13 @@ a{color:inherit}
 #pe{padding-block:32px 40px;color:var(--mut);font-size:15px;line-height:1.45}#pe p{max-width:62ch}#pe p+p{margin-top:8px}#pe button{color:var(--ink);text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center;margin-right:22px}
 </style>
 <main class="faixa"><div class="miolo">
+  <section class="sec" aria-labelledby="t5"><h2 id="t5">Já caíram em prova</h2><p>Cada questão mostra a banca, o ano, o órgão e o cargo.</p><div id="bancas" class="dois"></div></section>
   <div class="dois">
     <section class="sec" aria-labelledby="t2"><h2 id="t2">Caem nas duas provas</h2><p>Na parte geral: 6 questões de Legislação e 3 de Maria da Penha.</p><div id="gerais"></div></section>
     <section class="sec" aria-labelledby="t3"><h2 id="t3">Só na prova de Engenheiro</h2><p>Na parte específica, junto com as outras matérias.</p><div id="especificas"></div></section>
   </div>
   <section class="sec" id="sims" aria-labelledby="t4" hidden><h2 id="t4">Últimos simulados</h2><div id="lsims"></div></section>
-  <footer id="pe"><p id="salvo">Progresso guardado neste aparelho.</p><p>Questões escritas a partir do texto oficial das leis, lido em 28 e 29 de dezembro de 2026. As que citam uma prova tratam do mesmo tema, com outras palavras. Material de estudo, sem vínculo com a banca nem com o GDF.</p><p><button id="copia">Salvar cópia do progresso</button><button id="volta">Restaurar cópia</button><button id="zera">Zerar progresso</button><input type="file" id="arq" accept=".txt,.json,text/plain,application/json" hidden></p></footer>
+  <footer id="pe"><p id="salvo">Progresso guardado neste aparelho.</p><p>São <span id="n-tot"></span> questões. As <span id="n-pro"></span> que mostram banca e ano já caíram em prova: o enunciado foi reescrito com outras palavras, e as de cinco alternativas ficaram com quatro. As outras foram escritas a partir do texto oficial das leis, lido em 28 e 29 de dezembro de 2026.</p><p>As respostas foram conferidas na lei. O gabarito da banca só foi lido nas questões que avisam. Material de estudo, sem vínculo com a banca nem com o GDF.</p><p><button id="copia">Salvar cópia do progresso</button><button id="volta">Restaurar cópia</button><button id="zera">Zerar progresso</button><input type="file" id="arq" accept=".txt,.json,text/plain,application/json" hidden></p></footer>
 </div></main>
 </div>
 
@@ -99,7 +100,7 @@ a{color:inherit}
 #pos{flex:1;font-weight:700;font-size:19px;font-variant-numeric:tabular-nums}#rel{font-weight:600;font-size:18px;font-variant-numeric:tabular-nums}
 #trilho{display:flex;gap:2px;height:7px;background:var(--bg)}#trilho i{flex:1;background:var(--lin)}#trilho .f{background:var(--ink)}#trilho .c{background:var(--ok)}#trilho .e{background:var(--no)}#trilho .h{background:var(--mut)}
 #folha{flex:1;width:100%;max-width:720px;margin:0 auto;padding-block:20px 28px}
-.meta{color:var(--mut);font-size:15px;font-weight:500;line-height:1.4}
+.meta{color:var(--mut);font-size:15px;font-weight:500;line-height:1.4}#caiu{margin-top:2px;font-size:15px;line-height:1.4}#caiu b{font-weight:700}
 #enun{font:500 20px/1.45 "Atkinson Next",system-ui,sans-serif;letter-spacing:0;margin:8px 0 20px;outline:0;white-space:pre-line}
 #ops{display:grid;gap:10px}#ops.ce{grid-template-columns:1fr 1fr}
 .op{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:center;min-height:56px;padding:10px 14px;border-radius:8px;box-shadow:inset 0 0 0 1.5px var(--lin);font-size:18px;line-height:1.35;width:100%}
@@ -124,7 +125,7 @@ a{color:inherit}
     <button class="ico" id="marca" aria-pressed="false" aria-label="Marcar questão"><svg viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.6-6 4.6z"/></svg></button>
   </div></div><div id="trilho" aria-hidden="true"></div></div>
   <div class="faixa" style="flex:1"><article id="folha">
-    <p class="meta" id="meta"></p><h2 id="enun" tabindex="-1"></h2><div id="ops" role="group" aria-labelledby="enun"></div><div id="resp" aria-live="polite"></div>
+    <p class="meta" id="meta"></p><p id="caiu" hidden></p><h2 id="enun" tabindex="-1"></h2><div id="ops" role="group" aria-labelledby="enun"></div><div id="resp" aria-live="polite"></div>
   </article></div>
   <div class="qpe faixa"><div class="miolo"><button class="btn vaz" id="ant">Anterior</button><button class="btn" id="prox">Próxima</button></div></div>
 </div>
@@ -169,7 +170,7 @@ ret:{aba:'Registro',nome:'Retificação de registro',sub:'Lei 10.931/2004, art. 
 amb:{aba:'Ambiental',nome:'Política Ambiental do DF',sub:'Lei 41/1989 e Decreto 12.960/1990',obs:'O edital cita o Decreto 12.950, mas o regulamento da Lei 41 é o 12.960.',t:[['Lei 41','Lei 41/1989',SJ+'17899/Lei_41_13_09_1989.html'],['Decreto 12.960','Decreto 12.960/1990',SJ+'19880/Decreto_12960_28_12_1990.html',1]]},
 nbr:{aba:'NBR',nome:'Normas NBR',sub:'13133 e 14166, citadas no edital',obs:'As normas da ABNT são pagas. Estas questões ficam nos conceitos gerais.',t:[]}};
 const KS=Object.keys(LEI),GER=KS.filter(k=>LEI[k].g);
-const LET='abcd',SIM={g:'Parte geral, como na prova',t:'Todas as leis',b:'Só a parte geral'};
+const LET='abcd',SIM={g:'Parte geral, como na prova',t:'Todas as leis',b:'Só a parte geral',p:'Só as que já caíram em prova'};
 const ROT={novas:'questões novas',erradas:'questões que você tinha errado','erradas da rodada':'questões refeitas',marcadas:'questões marcadas',sorteadas:'questões sorteadas'};
 let Q=[],BY={},view='inicio',sess=null,ult=null;
 let S={v:1,q:{},m:{},d:{},s:{}};
@@ -196,10 +197,14 @@ const pct=(a,b)=>b?Math.round(100*a/b):0,pl=(n,s,p)=>n+' '+(n===1?s:p);
 const hms=s=>{s=Math.max(0,Math.round(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=String(s%60).padStart(2,'0');return h?h+':'+String(m).padStart(2,'0')+':'+x:m+':'+x};
 function registra(n,ok){const a=S.q[n]||[0,0,0,0],t=Date.now();S.q[n]=[ok?1:0,a[1]+1,a[2]+(ok?1:0),t];const h=hojeK();S.d[h]=num(S.d[h])+1}
 const da=k=>Q.filter(q=>q.a===k);
+/* p: "banca|ano|órgão|cargo" nas questões que caíram em prova */
+const PV=q=>q.p.split('|'),caiu=q=>{const p=PV(q);return`Caiu em prova: <b>${esc(p[0]+' '+p[1])}</b>, ${esc(p[2]+', '+p[3])}`};
+const BAN=['Consulpam','Cebraspe','IADES','Quadrix'],daB=b=>Q.filter(q=>q.p&&(b==='*'||(b==='+'?!BAN.includes(PV(q)[0]):PV(q)[0]===b)));
+const maisC=(l,i)=>{const c={};for(const q of l){const x=PV(q)[i];c[x]=(c[x]||0)+1}const k=Object.keys(c).sort((a,b)=>c[b]-c[a]);return k.slice(0,3).join(', ')+(k.length>3?' e outros':'')};
 
 /* ---------- texto oficial ---------- */
 function oficial(q){const t=LEI[q.a].t.find(x=>q.t.startsWith(x[0]));if(!t)return'';
-  const a=t[3]?null:/[Aa]rts?\. (\d+)(º?)(-[A-Z])?/.exec(q.t),alvo=a?`#:~:text=${encodeURIComponent(`Art. ${a[1]}${a[3]||''}${+a[1]<10?'º':'.'}`)}`:'';
+  const a=t[3]?null:/[Aa]rts?\. (\d+)(º?)(-[A-Z])?/.exec(q.t),alvo=a?`#:~:text=${encodeURIComponent(`Art. ${a[1]}${a[3]||''}${+a[1]<10?q.a==='lodf'?'°':'º':'.'}`)}`:'';
   return`<a href="${t[2]}${alvo}" target="_blank" rel="noopener">Ler na lei</a>`}
 
 /* ---------- início ---------- */
@@ -212,8 +217,10 @@ function casa(){const f=Q.filter(feita).length,e=Q.filter(erro).length;let tt=0,
   const novas=Q.filter(nova).length,ma=Q.filter(marc).length,b=$('#ir');b.disabled=false;
   b.textContent=sess?`Continuar ${sess.m==='sim'?'o simulado':'a rodada'}, ${sess.i+1} de ${sess.ids.length}`:novas?(f?`Responder ${Math.min(10,novas)} novas`:'Começar com 10 questões'):e?'Revisar as erradas':'Refazer 10 sorteadas';
   const A=(id,t,s,q,des)=>`<button class="lin" id="${id}" ${des?'disabled':''}><strong>${t}</strong><em>${q}</em><small>${s}</small></button>`;
-  $('#acoes').innerHTML=A('a-nov','10 novas','Entre as que você ainda não respondeu',pl(novas,'nova','novas'),!novas)+A('a-err','Revisar erradas','A questão sai daqui quando você acertar',pl(e,'errada','erradas'),!e)+A('a-mar','Marcadas','As que você guardou com o marcador',pl(ma,'marcada','marcadas'),!ma)+A('a-sim','Simulado','Quatro alternativas, relógio e nota no fim','9 ou 30');
+  $('#acoes').innerHTML=A('a-nov','10 novas','Primeiro as que já caíram em prova',pl(novas,'nova','novas'),!novas)+A('a-err','Revisar erradas','A questão sai daqui quando você acertar',pl(e,'errada','erradas'),!e)+A('a-mar','Marcadas','As que você guardou com o marcador',pl(ma,'marcada','marcadas'),!ma)+A('a-sim','Simulado','Quatro alternativas, relógio e nota no fim','9 ou 30');
   const L=k=>{const l=da(k);return`<button class="lin lei ${k}" data-a="${k}"><strong>${esc(LEI[k].nome)}</strong><em>${l.filter(feita).length} de ${l.length}</em><small>${esc(LEI[k].sub)}</small>${barra(l)}</button>`};
+  const B=(b,t,x)=>{const l=daB(b);return`<button class="lin" data-b="${b}"><strong>${t}</strong><em>${l.filter(feita).length} de ${l.length}</em><small>${esc(x||maisC(l,b==='+'?0:2))}</small>${barra(l)}</button>`},anos=daB('*').map(q=>+PV(q)[1]);
+  $('#bancas').innerHTML=B('*','Todas misturadas',`Provas de ${Math.min(...anos)} a ${Math.max(...anos)}`)+BAN.map((b,i)=>B(b,b,i?'':'A banca do seu concurso')).join('')+B('+','Outras bancas');$('#n-tot').textContent=Q.length;$('#n-pro').textContent=anos.length;
   $('#gerais').innerHTML=GER.map(L).join('');$('#especificas').innerHTML=KS.filter(k=>!LEI[k].g).map(L).join('');
   const ss=Object.keys(S.s).map(Number).sort((a,b)=>b-a).slice(0,5);$('#sims').hidden=!ss.length;
   $('#lsims').innerHTML=ss.map(t=>{const s=S.s[t];return`<div class="lin" style="min-height:0"><strong>${s.a} de ${s.n} (${pct(s.a,s.n)}%)</strong><em>${new Date(t).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}, ${hms(s.g)}</em><small>${SIM[s.c]}</small></div>`}).join('')}
@@ -221,15 +228,17 @@ function casa(){const f=Q.filter(feita).length,e=Q.filter(erro).length;let tt=0,
 /* ---------- janela de escolha ---------- */
 const dl=$('#dl');
 function janela(t,p,h){$('#dlt').textContent=t;$('#dlp').textContent=p;$('#dlp').hidden=!p;$('#dlc').innerHTML=h;$('#dlc').onclick=null;if(!dl.open)dl.showModal()}
-function escolhe(k){const l=da(k),n=l.filter(nova),e=l.filter(erro),x=LEI[k],t=x.nome;
-  janela(t,`${pl(l.length,'questão','questões')}, em ordem sorteada.${x.obs?' '+x.obs:''}`,`<button type="button" class="btn" data-f="n" ${n.length?'':'disabled'}>Só as novas (${n.length})</button><button type="button" class="btn vaz" data-f="e" ${e.length?'':'disabled'}>Só as erradas (${e.length})</button><button type="button" class="btn vaz" data-f="t">Todas (${l.length})</button>${x.t.length?`<div>${x.t.map(y=>`<a href="${y[2]}" target="_blank" rel="noopener">Abrir ${esc(y[1])}</a>`).join('')}</div>`:''}`);
-  $('#dlc').onclick=v=>{const f=v.target.closest('[data-f]')?.dataset.f;if(!f)return;dl.close();comeca(mist(f==='n'?n:f==='e'?e:l),t)}}
+function escolhe(l,t,p,links=[]){const n=l.filter(nova),e=l.filter(erro),v=l.filter(q=>q.p);
+  janela(t[0].toUpperCase()+t.slice(1),p,`<button type="button" class="btn" data-f="n" ${n.length?'':'disabled'}>Só as novas (${n.length})</button>${v.length&&v.length<l.length?`<button type="button" class="btn vaz" data-f="p">Só as que já caíram (${v.length})</button>`:''}<button type="button" class="btn vaz" data-f="e" ${e.length?'':'disabled'}>Só as erradas (${e.length})</button><button type="button" class="btn vaz" data-f="t">Todas (${l.length})</button>${links.length?`<div>${links.map(y=>`<a href="${y[2]}" target="_blank" rel="noopener">Abrir ${esc(y[1])}</a>`).join('')}</div>`:''}`);
+  $('#dlc').onclick=x=>{const f=x.target.closest('[data-f]')?.dataset.f;if(!f)return;dl.close();comeca(mist({n,p:v,e,t:l}[f]),t)}}
+const porLei=k=>{const l=da(k),x=LEI[k],v=l.filter(q=>q.p).length;escolhe(l,x.nome,`${pl(l.length,'questão','questões')}, em ordem sorteada. ${v?`${v===1?'Uma já caiu':v+' já caíram'} em prova.`:'Todas escritas a partir da lei, nenhuma de prova.'}${x.obs?' '+x.obs:''}`,x.t)};
+const porBanca=b=>escolhe(daB(b),b==='*'?'questões de prova':b==='+'?'questões de outras bancas':'questões da banca '+b,'Em ordem sorteada, com o ano e o órgão em cada uma.');
 /* parte geral, como no edital: 6 de Legislação (ao menos uma de cada lei) e 3 de Maria da Penha */
 function sorteia(c){const M=Q.filter(q=>q.o),de=k=>mist(M.filter(q=>q.a===k));
   if(c==='g'){const g=GER.filter(k=>k!=='penha').map(de);return[...mist([...g.map(x=>x.shift()),...mist(g.flat()).slice(0,2)]),...de('penha').slice(0,3)]}
-  return mist(M.filter(q=>c==='t'||LEI[q.a].g)).slice(0,30)}
+  return mist(M.filter(q=>c==='p'?q.p:c==='t'||LEI[q.a].g)).slice(0,30)}
 function simulado(){const R=(v,b,s,k)=>`<label class="esc"><input type="radio" name="sm" value="${v}" ${k?'checked':''}><b>${b}</b><span>${s}</span></label>`;
-  janela('Simulado','A resposta aparece só no fim.',`<fieldset aria-label="Tipo de simulado">${R('g','9 questões','Como na parte geral: 6 de Legislação e 3 de Maria da Penha',1)}${R('t','30 questões, todas as leis','Para a prova de Engenheiro')}${R('b','30 questões, só a parte geral','Para a prova de Técnico')}</fieldset><button type="button" class="btn" id="sim-ir">Começar simulado</button>`);
+  janela('Simulado','A resposta aparece só no fim.',`<fieldset aria-label="Tipo de simulado">${R('g','9 questões','Como na parte geral: 6 de Legislação e 3 de Maria da Penha',1)}${R('t','30 questões, todas as leis','Para a prova de Engenheiro')}${R('b','30 questões, só a parte geral','Para a prova de Técnico')}${R('p','30 questões, só as que já caíram','De várias bancas, com quatro alternativas')}</fieldset><button type="button" class="btn" id="sim-ir">Começar simulado</button>`);
   $('#dlc').onclick=v=>{if(v.target.id!=='sim-ir')return;const c=$('input[name=sm]:checked').value;dl.close();comeca(sorteia(c),'Simulado','sim',c)}}
 
 /* ---------- questão ---------- */
@@ -244,7 +253,7 @@ function desenha(foco=true){const n=sess.ids[sess.i],q=BY[n],r=sess.r[n],feito=r
   $('#quiz').className=q.a;$('#pos').textContent=`${sess.i+1} de ${sess.ids.length}`;$('#rel').hidden=sess.m!=='sim';$('#rel').textContent=hms(sess.g);
   $('#marca').setAttribute('aria-pressed',!!marc(q));
   $('#trilho').innerHTML=sess.ids.length>60?`<i class="f" style="flex:${sess.i+1}"></i><i style="flex:${sess.ids.length-sess.i-1}"></i>`:sess.ids.map((k,j)=>`<i class="${sess.r[k]==null?(j===sess.i?'h':''):sess.m==='sim'?'f':sess.r[k]===BY[k].r?'c':'e'}"></i>`).join('');
-  $('#meta').textContent=LEI[q.a].nome;$('#enun').textContent=q.q;
+  $('#meta').textContent=LEI[q.a].nome;$('#caiu').hidden=!q.p;$('#caiu').innerHTML=q.p?caiu(q):'';$('#enun').textContent=q.q;
   const o=q.o||['Certo','Errado'];$('#ops').className=q.o?'':'ce';
   $('#ops').innerHTML=o.map((x,j)=>{let k='',s='';if(ver){if(j===q.r){k='certa';s=j===r?'Sua resposta, certa':'Resposta certa'}else if(j===r){k='errada';s='Sua resposta'}}else if(j===r)k='s';return`<button class="op ${k}" data-j="${j}" ${ver?'aria-disabled="true"':''} ${sess.m==='sim'?`aria-pressed="${j===r}"`:''}><b>${LET[j]}</b><span>${esc(x)}</span>${s?`<small>${s}</small>`:''}</button>`}).join('');
   $('#resp').innerHTML=ver?`<h3 class="${r===q.r?'a':'x'}">${r===q.r?'Acertou':'Errou'}</h3><p class="art">${esc(q.t)}</p><p class="e">${esc(q.e)}</p>${q.f?`<p class="meta">${esc(q.f)}</p>`:''}${oficial(q)}`:'';
@@ -265,12 +274,12 @@ function resultado(){const s=ult,sim=s.m==='sim',l=(sim?s.ids:s.ids.filter(n=>s.
   $('#fbts').innerHTML=(er.length?`<button class="btn" id="r-err">Refazer as erradas (${er.length})</button>`:'')+`<button class="btn ${er.length?'vaz':''}" id="r-nov">Mais 10 novas</button><button class="btn vaz" id="r-ini">Início</button>`;
   $('#r-nov').disabled=!Q.some(nova);$('#r-ini').onclick=()=>mostra('inicio');$('#r-nov').onclick=novas;if(er.length)$('#r-err').onclick=()=>comeca(mist(er),'erradas da rodada');
   $('#fass').innerHTML=KS.map(a=>{const x=l.filter(q=>q.a===a);if(!x.length)return'';const c=x.filter(q=>s.r[q.n]===q.r).length;return`<div class="lin lei ${a}" style="min-height:0"><strong>${LEI[a].nome}</strong><em>${c} de ${x.length}</em><span class="bar"><i class="c" style="width:${100*c/x.length}%"></i><i class="e" style="width:${100-100*c/x.length}%"></i></span></div>`}).join('');
-  $('#rever').hidden=!er.length;$('#frev').innerHTML=er.map(q=>{const o=q.o||['Certo','Errado'],r=s.r[q.n];return`<details><summary>${esc(q.q)}</summary><p class="r1">Sua resposta: ${r==null?'em branco':esc(o[r])}</p><p class="r2">Resposta certa: ${esc(o[q.r])}</p><p><b>${esc(q.t)}.</b> ${esc(q.e)}</p></details>`}).join('')}
+  $('#rever').hidden=!er.length;$('#frev').innerHTML=er.map(q=>{const o=q.o||['Certo','Errado'],r=s.r[q.n];return`<details><summary>${esc(q.q)}</summary><p class="r1">Sua resposta: ${r==null?'em branco':esc(o[r])}</p><p class="r2">Resposta certa: ${esc(o[q.r])}</p><p><b>${esc(q.t)}.</b> ${esc(q.e)}</p>${q.p?`<p>${caiu(q)}</p>`:''}</details>`}).join('')}
 
 /* ---------- toques ---------- */
-const novas=()=>comeca(mist(Q.filter(nova)).slice(0,10),'novas'),errs=()=>comeca(mist(Q.filter(erro)),'erradas');
+const novas=()=>comeca(mist(mist(Q.filter(nova)).sort((a,b)=>!!b.p-!!a.p).slice(0,10)),'novas'),errs=()=>comeca(mist(Q.filter(erro)),'erradas');
 $('#ir').onclick=()=>{if(sess){mostra('quiz');desenha()}else if(Q.some(nova))novas();else if(Q.some(erro))errs();else comeca(mist(Q).slice(0,10),'sorteadas')};
-$('#inicio').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled||!Q.length)return;if(b.dataset.a)escolhe(b.dataset.a);else if(b.id==='a-nov')novas();else if(b.id==='a-err')errs();else if(b.id==='a-mar')comeca(mist(Q.filter(marc)),'marcadas');else if(b.id==='a-sim')simulado()});
+$('#inicio').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled||!Q.length)return;if(b.dataset.a)porLei(b.dataset.a);else if(b.dataset.b)porBanca(b.dataset.b);else if(b.id==='a-nov')novas();else if(b.id==='a-err')errs();else if(b.id==='a-mar')comeca(mist(Q.filter(marc)),'marcadas');else if(b.id==='a-sim')simulado()});
 $('#zera').onclick=()=>{janela('Zerar o progresso?','Apaga as respostas, as marcadas e os simulados deste aparelho. Não dá para desfazer.','<button type="button" class="btn" id="zs">Zerar tudo</button>');$('#dlc').onclick=v=>{if(v.target.id!=='zs')return;dl.close();S={v:1,q:{},m:{},d:{},s:{}};sess=null;gr('leis:rodada',null);guarda();casa()}};
 $('#ops').addEventListener('click',e=>{const b=e.target.closest('.op');if(b&&b.getAttribute('aria-disabled')!=='true')responde(+b.dataset.j)});
 $('#prox').onclick=avanca;$('#ant').onclick=()=>{if(sess.i){sess.i--;gr('leis:rodada',sess);desenha()}};$('#sai').onclick=()=>mostra('inicio');
