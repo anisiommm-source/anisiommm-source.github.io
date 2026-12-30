@@ -1,6 +1,6 @@
 # Leis do concurso
 
-App com 522 questões das leis pedidas no edital 1/2026 da SEEC-DF (Planejamento Urbano e Infraestrutura, banca Consulpam). Dessas, 148 já caíram em prova e mostram a banca, o ano, o órgão e o cargo. Cada resposta mostra o artigo e a explicação. Funciona sem internet depois de instalado.
+App com 522 questões das leis pedidas no edital 1/2026 da SEEC-DF (Planejamento Urbano e Infraestrutura, banca Consulpam). Dessas, 148 já caíram em prova e mostram a banca, o ano, o órgão e o cargo. Cada resposta mostra o artigo e uma explicação completa: o que a lei diz, por que as outras alternativas não servem e uma dica para guardar. Funciona sem internet depois de instalado.
 
 **Abrir:** https://anisiommm-source.github.io/leis-concurso-df/
 
@@ -28,11 +28,11 @@ O progresso fica guardado só no aparelho. No fim da tela inicial há botões pa
 ## Arquivos
 
 - `index.html`: o app inteiro.
-- `questoes.json`: uma questão por linha. `n` é o número, `a` a lei, `t` o artigo, `q` o enunciado, `o` as alternativas, `r` a posição da resposta certa (a primeira é 0), `e` a explicação, `p` a prova em que caiu (`banca|ano|órgão|cargo`) e `f` uma observação sobre a prova. Sem `o`, a questão é de certo (0) ou errado (1). Questão nova entra no fim, com o próximo número, para não misturar o progresso de quem já usa.
+- `questoes.json`: uma questão por linha. `n` é o número, `a` a lei, `t` o artigo, `q` o enunciado, `o` as alternativas, `r` a posição da resposta certa (a primeira é 0), `e` o resumo da resposta, `x` a explicação completa (uma marca por linha, descrita no próprio `index.html`), `p` a prova em que caiu (`banca|ano|órgão|cargo`) e `f` uma observação sobre a prova. Sem `o`, a questão é de certo (0) ou errado (1). Questão nova entra no fim, com o próximo número, para não misturar o progresso de quem já usa.
 - `sw.js`: guarda os arquivos no aparelho. A cada mudança em qualquer arquivo, aumente o número em `VERSAO`, senão quem já instalou continua na versão antiga.
 
 ## Origem
 
 As questões de prova vieram das listas públicas do Gran Questões, do caderno do SLU-DF 2019 com justificativas do Cebraspe e da prova comentada da Guarda de Sobral 2026. O enunciado foi reescrito com outras palavras, e as de cinco alternativas ficaram com quatro. A resposta foi conferida no texto da lei; o gabarito da banca só foi lido nas questões que avisam.
 
-As outras questões foram escritas a partir do texto oficial das leis (SINJ-DF e Planalto), lido em 28 e 29 de dezembro de 2026. Material de estudo, sem vínculo com a banca nem com o GDF. As fontes Besley e Atkinson Hyperlegible Next usam a licença SIL Open Font (`fontes/OFL.txt`).
+As outras questões foram escritas a partir do texto oficial das leis (SINJ-DF e Planalto), lido de 28 a 30 de dezembro de 2026. Material de estudo, sem vínculo com a banca nem com o GDF. As fontes Besley e Atkinson Hyperlegible Next usam a licença SIL Open Font (`fontes/OFL.txt`).
